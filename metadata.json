@@ -1,0 +1,6 @@
+{
+  "name": "ServEase – CMR Technical Campus",
+  "description": "Student self-service support portal for CMR Technical Campus combining academic connect, support request tracking, appointment booking, ServEase AI, FAQs, and senior mentor guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

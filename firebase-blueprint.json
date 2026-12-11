@@ -1,0 +1,336 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account and campus profile for students, faculty, support staff, and admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["student", "faculty", "staff", "admin"] },
+        "collegeId": { "type": "string", "maxLength": 40 },
+        "rollNumber": { "type": "string", "maxLength": 40 },
+        "department": { "type": "string", "maxLength": 80 },
+        "academicYear": { "type": "string", "maxLength": 30 },
+        "semester": { "type": "string", "maxLength": 30 },
+        "designation": { "type": "string", "maxLength": 80 },
+        "authorizedContact": { "type": "string", "maxLength": 80 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "role", "department", "createdAt", "updatedAt"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Campus academic and support departments.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "code": { "type": "string", "maxLength": 20 },
+        "name": { "type": "string", "maxLength": 120 },
+        "headName": { "type": "string", "maxLength": 120 },
+        "officeLocation": { "type": "string", "maxLength": 120 },
+        "contactEmail": { "type": "string", "maxLength": 200 }
+      },
+      "required": ["id", "code", "name", "officeLocation", "contactEmail"]
+    },
+    "SupportCategory": {
+      "title": "SupportCategory",
+      "description": "Top-level student helpdesk support category.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "name": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 400 },
+        "department": { "type": "string", "maxLength": 120 },
+        "contactEmail": { "type": "string", "maxLength": 200 },
+        "iconName": { "type": "string", "maxLength": 40 },
+        "appointmentAvailable": { "type": "boolean" }
+      },
+      "required": ["id", "name", "description", "department", "contactEmail", "iconName", "appointmentAvailable"]
+    },
+    "SupportService": {
+      "title": "SupportService",
+      "description": "Specific self-service offering under a support category.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "categoryId": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 150 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "instructions": { "type": "string", "maxLength": 2000 },
+        "eligibility": { "type": "string", "maxLength": 1000 },
+        "requiredDocuments": { "type": "string", "maxLength": 1000 },
+        "department": { "type": "string", "maxLength": 120 },
+        "contactEmail": { "type": "string", "maxLength": 200 },
+        "turnaroundTime": { "type": "string", "maxLength": 80 },
+        "appointmentAvailable": { "type": "boolean" }
+      },
+      "required": ["id", "categoryId", "title", "summary", "instructions", "department", "contactEmail", "appointmentAvailable"]
+    },
+    "FacultyProfile": {
+      "title": "FacultyProfile",
+      "description": "Public campus faculty directory record for Academic Connect.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "uid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "department": { "type": "string", "maxLength": 80 },
+        "designation": { "type": "string", "maxLength": 80 },
+        "subjects": { "type": "string", "maxLength": 300 },
+        "bio": { "type": "string", "maxLength": 600 },
+        "officeRoom": { "type": "string", "maxLength": 80 },
+        "officeHours": { "type": "string", "maxLength": 120 },
+        "availabilityStatus": { "type": "string", "enum": ["Available", "In Lecture", "Office Hours", "Busy"] },
+        "institutionalEmail": { "type": "string", "maxLength": 200 },
+        "authorizedExtension": { "type": "string", "maxLength": 60 },
+        "showAuthorizedContact": { "type": "boolean" },
+        "avatarUrl": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["id", "uid", "fullName", "department", "designation", "subjects", "officeHours", "availabilityStatus", "institutionalEmail"]
+    },
+    "SeniorMentor": {
+      "title": "SeniorMentor",
+      "description": "Placed senior alumni mentor profile with company, package, LinkedIn, and roadmap guidance.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "uid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "department": { "type": "string", "maxLength": 80 },
+        "batchYear": { "type": "string", "maxLength": 20 },
+        "company": { "type": "string", "maxLength": 120 },
+        "roleTitle": { "type": "string", "maxLength": 120 },
+        "packageLpa": { "type": "string", "maxLength": 40 },
+        "linkedinUrl": { "type": "string", "maxLength": 300 },
+        "roadmapFocus": { "type": "string", "maxLength": 300 },
+        "bio": { "type": "string", "maxLength": 600 },
+        "avatarUrl": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["id", "uid", "fullName", "department", "batchYear", "company", "roleTitle", "packageLpa", "linkedinUrl", "roadmapFocus"]
+    },
+    "SupportRequest": {
+      "title": "SupportRequest",
+      "description": "Student support ticket with assignment, priority, and workflow status.",
+      "type": "object",
+      "properties": {
+        "requestCode": { "type": "string", "maxLength": 30 },
+        "studentUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "studentCollegeId": { "type": "string", "maxLength": 40 },
+        "categoryId": { "type": "string", "maxLength": 80 },
+        "categoryName": { "type": "string", "maxLength": 100 },
+        "serviceId": { "type": "string", "maxLength": 80 },
+        "serviceName": { "type": "string", "maxLength": 150 },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 3000 },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Urgent"] },
+        "status": { "type": "string", "enum": ["Pending", "Assigned", "In Progress", "Awaiting Student Response", "Resolved", "Closed"] },
+        "assignedDepartment": { "type": "string", "maxLength": 120 },
+        "assignedStaffUid": { "type": "string", "maxLength": 128 },
+        "assignedStaffName": { "type": "string", "maxLength": 120 },
+        "attachmentName": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestCode", "studentUid", "studentName", "categoryId", "categoryName", "subject", "description", "priority", "status", "assignedDepartment", "createdAt", "updatedAt"]
+    },
+    "RequestUpdate": {
+      "title": "RequestUpdate",
+      "description": "Timeline response or status update inside a support request.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "authorRole": { "type": "string", "enum": ["student", "faculty", "staff", "admin"] },
+        "message": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "newStatus": { "type": "string", "maxLength": 40 },
+        "isInternalNote": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "authorRole", "message", "isInternalNote", "createdAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Scheduled campus support or faculty/counsellor appointment.",
+      "type": "object",
+      "properties": {
+        "appointmentCode": { "type": "string", "maxLength": 30 },
+        "studentUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "staffUid": { "type": "string", "maxLength": 128 },
+        "staffName": { "type": "string", "maxLength": 120 },
+        "department": { "type": "string", "maxLength": 120 },
+        "serviceType": { "type": "string", "maxLength": 120 },
+        "slotDate": { "type": "string", "maxLength": 20 },
+        "slotTime": { "type": "string", "maxLength": 30 },
+        "slotKey": { "type": "string", "maxLength": 160 },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["Requested", "Confirmed", "Rescheduled", "Cancelled", "Completed"] },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appointmentCode", "studentUid", "studentName", "staffUid", "staffName", "department", "serviceType", "slotDate", "slotTime", "slotKey", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Private 1-to-1 Academic Connect or Mentor messaging thread.",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "mentorUid": { "type": "string", "maxLength": 128 },
+        "mentorName": { "type": "string", "maxLength": 120 },
+        "mentorRole": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "lastMessage": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentUid", "studentName", "mentorUid", "mentorName", "subject", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a private 1-to-1 conversation.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "senderRole": { "type": "string", "maxLength": 40 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "attachmentName": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "senderName", "senderRole", "body", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User notification for requests, appointments, messages, and announcements.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 140 },
+        "message": { "type": "string", "maxLength": 400 },
+        "category": { "type": "string", "enum": ["request", "appointment", "message", "announcement", "system"] },
+        "linkPage": { "type": "string", "maxLength": 100 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientUid", "title", "message", "category", "isRead", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Official campus notice published by admins or faculty.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 80 },
+        "department": { "type": "string", "maxLength": 100 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "body": { "type": "string", "maxLength": 3000 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "department", "summary", "body", "authorUid", "authorName", "createdAt"]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Verified FAQ entry in the campus knowledge base.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "maxLength": 100 },
+        "question": { "type": "string", "maxLength": 300 },
+        "answer": { "type": "string", "maxLength": 2000 },
+        "department": { "type": "string", "maxLength": 120 },
+        "contactEmail": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "question", "answer", "department", "contactEmail", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Administrative and workflow audit log.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorName": { "type": "string", "maxLength": 120 },
+        "action": { "type": "string", "maxLength": 160 },
+        "targetType": { "type": "string", "maxLength": 80 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorName", "action", "targetType", "targetId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "PII-protected user profile documents."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Admin role grant marker documents."
+    },
+    "/departments/{departmentId}": {
+      "schema": { "$ref": "#/entities/Department" },
+      "description": "Campus departments directory."
+    },
+    "/supportCategories/{categoryId}": {
+      "schema": { "$ref": "#/entities/SupportCategory" },
+      "description": "Self-service support categories."
+    },
+    "/supportServices/{serviceId}": {
+      "schema": { "$ref": "#/entities/SupportService" },
+      "description": "Self-service support instructions and service details."
+    },
+    "/facultyProfiles/{facultyId}": {
+      "schema": { "$ref": "#/entities/FacultyProfile" },
+      "description": "Public faculty directory profiles without private phone exposure."
+    },
+    "/seniorMentors/{mentorId}": {
+      "schema": { "$ref": "#/entities/SeniorMentor" },
+      "description": "Placed senior alumni mentor profiles with LinkedIn, company, and LPA."
+    },
+    "/supportRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/SupportRequest" },
+      "description": "Student support requests and tracking records."
+    },
+    "/supportRequests/{requestId}/updates/{updateId}": {
+      "schema": { "$ref": "#/entities/RequestUpdate" },
+      "description": "Progress timeline responses and internal staff notes for a support request."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Student-staff/faculty/counsellor appointments."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Private 1-to-1 messaging conversations."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a private conversation."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User notification records."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Official campus announcements."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqItem" },
+      "description": "Verified FAQ and knowledge base articles."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Audit log records."
+    }
+  }
+}
